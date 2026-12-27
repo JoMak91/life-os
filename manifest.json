@@ -1,7 +1,6 @@
 {
   "name": "Life OS 2027",
   "short_name": "Life OS",
-  "id": "./",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
