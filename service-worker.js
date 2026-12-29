@@ -1,5 +1,5 @@
 // Bei jeder Änderung hochzählen
-const V='lifeos-v6',F=['./','index.html','manifest.json','icon-192.png','icon-512.png','icon-maskable.png',...'fuehrung kunden karriere pruefung familie gehalt auto haus reise fitness'.split(' ').map(x=>`bilder/${x}.webp`)];
+const V='lifeos-v7',F=['./','index.html','manifest.json','icon-192.png','icon-512.png','icon-maskable.png',...'fuehrung kunden karriere pruefung familie gehalt auto haus reise fitness'.split(' ').map(x=>`bilder/${x}.webp`),...'h_base h_beinbeuger h_bizeps h_ganz h_gesaess h_knochen h_lat h_nerven h_oruecken h_quads h_schulter h_seite h_trizeps h_unterarm h_uruecken h_waden v_base v_bauch v_bizeps v_brust v_ganz v_gehirn v_herz v_knochen v_lat v_leber v_oruecken v_quads v_schild v_schulter v_seite v_trizeps v_unterarm v_waden'.split(' ').map(x=>`bilder/koerper/${x}.webp`)];
 self.addEventListener('install',e=>e.waitUntil(caches.open(V).then(c=>c.addAll(F)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('lifeos-')&&x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 // Erst Netz (neueste Version), ohne Netz aus dem Speicher
